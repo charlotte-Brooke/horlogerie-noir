@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HORLOGERIE NOIR — Fine Timepieces</title>
+<meta name="description" content="Authenticated luxury timepieces. The most sought-after watches of 2025 — verified, priced honestly, shipped worldwide.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">HORLOGERIE NOIR</div>
+    <div class="loader-tagline">Est. 2024 · Fine Timepieces</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <div class="loader-pct" id="loaderPct">0%</div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-left"><span class="nav-est">Est. 2024</span></div>
+  <div class="nav-center">
+    <a href="#" class="logo" onclick="showSection('hero')">HORLOGERIE NOIR</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-btn" onclick="showSection('collection')">Collection</button>
+    <button class="nav-btn" onclick="showSection('about')">About</button>
+    <button class="nav-btn" onclick="showSection('contact')">Contact</button>
+    <!-- ADMIN: hidden from public. Access via yoursite.com/#admin-panel -->
+    <div class="cart-wrap" onclick="toggleCart()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </div>
+  </div>
+  <button class="ham" id="ham" onclick="toggleMobile()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mobMenu">
+  <button onclick="showSection('collection');toggleMobile()">Collection</button>
+  <button onclick="showSection('about');toggleMobile()">About</button>
+  <button onclick="showSection('contact');toggleMobile()">Contact</button>
+  <button onclick="toggleCart();toggleMobile()">Cart (<span id="mobCartCount">0</span>)</button>
+</div>
+
+<!-- HERO -->
+<section id="hero" class="section active">
+  <div class="hero-bg"><div class="hero-grid"></div><div class="hero-vignette"></div></div>
+  <div class="hero-body">
+    <div class="hero-left">
+      <div class="hero-pill">🏆 2025–2026 Trending Bestsellers</div>
+      <h1 class="hero-h1">Time Is The<br><em>Ultimate</em><br>Luxury</h1>
+      <p class="hero-p">The world's most-bought watches — from the Rolex GMT Batman to the Patek Nautilus. Every piece authenticated, every price honest.</p>
+      <div class="hero-btns">
+        <button class="btn-gold" onclick="showSection('collection')">Browse Collection</button>
+        <button class="btn-ghost" onclick="showSection('contact')">Contact Us</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-n">80+</div><div class="hstat-l">Top Watches</div></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><div class="hstat-n">100%</div><div class="hstat-l">Authenticated</div></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><div class="hstat-n">$14</div><div class="hstat-l">Starting From</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-watch-ring r1"></div>
+      <div class="hero-watch-ring r2"></div>
+      <div class="hero-watch-ring r3"></div>
+      <div class="hero-watch-img">
+        <img src="images/hero-watch.jpg" alt="Luxury Watch"
+          onerror="this.src='https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600&q=90'">
+      </div>
+      <div class="hero-float-badge bottom"><span>🔒</span> Authenticated &amp; Certified</div>
+    </div>
+  </div>
+  <div class="categories-row">
+    <div class="cat-chip" onclick="filterAndGo('luxury')">💎 Ultra Luxury</div>
+    <div class="cat-chip" onclick="filterAndGo('midrange')">⭐ Mid-Range</div>
+    <div class="cat-chip" onclick="filterAndGo('budget')">✨ Entry Level</div>
+    <div class="cat-chip" onclick="filterAndGo('sport')">🏆 Sport</div>
+    <div class="cat-chip" onclick="filterAndGo('dress')">🎩 Dress</div>
+    <div class="cat-chip" onclick="filterAndGo('rolex')">Rolex</div>
+    <div class="cat-chip" onclick="filterAndGo('omega')">Omega</div>
+    <div class="cat-chip" onclick="filterAndGo('patek')">Patek Philippe</div>
+    <div class="cat-chip" onclick="filterAndGo('ap')">Audemars Piguet</div>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section id="collection" class="section">
+  <div class="coll-header">
+    <p class="sec-sub">2025–2026 TRENDING</p>
+    <h2 class="sec-h2">Most Bought Watches Right Now</h2>
+    <p class="sec-p">Ranked by actual sales data from Chrono24, Bob's Watches &amp; Bezel — the world's leading watch marketplaces</p>
+  </div>
+  <div class="search-bar-wrap">
+    <div class="search-bar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="Search brand, model, reference..." oninput="applyFilters()">
+    </div>
+    <div class="sort-wrap">
+      <select id="sortSelect" onchange="applyFilters()" class="sort-sel">
+        <option value="default">Sort: Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+  </div>
+  <div class="filter-row" id="filterRow">
+    <button class="fbtn active" onclick="setFilter('all',this)">All</button>
+    <button class="fbtn" onclick="setFilter('luxury',this)">Ultra Luxury $50K+</button>
+    <button class="fbtn" onclick="setFilter('midrange',this)">Mid-Range</button>
+    <button class="fbtn" onclick="setFilter('budget',this)">Budget</button>
+    <button class="fbtn" onclick="setFilter('sport',this)">Sport</button>
+    <button class="fbtn" onclick="setFilter('dress',this)">Dress</button>
+    <button class="fbtn" onclick="setFilter('rolex',this)">Rolex</button>
+    <button class="fbtn" onclick="setFilter('patek',this)">Patek Philippe</button>
+    <button class="fbtn" onclick="setFilter('omega',this)">Omega</button>
+    <button class="fbtn" onclick="setFilter('ap',this)">Audemars Piguet</button>
+    <button class="fbtn" onclick="setFilter('seiko',this)">Seiko</button>
+    <button class="fbtn" onclick="setFilter('casio',this)">Casio</button>
+  </div>
+  <div class="results-count" id="resultsCount"></div>
+  <div class="watches-grid" id="watchGrid"></div>
+  <div class="load-more-wrap">
+    <button class="btn-ghost" id="loadMoreBtn" onclick="loadMore()">Load More</button>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="about-wrap">
+    <div class="about-left">
+      <p class="sec-sub">OUR STORY</p>
+      <h2 class="sec-h2">Passion for the Perfect Timepiece</h2>
+      <p class="about-p">Horlogerie Noir was founded on a single conviction: every person deserves access to the watch of their dreams. We curate only the most sought-after timepieces — ranked by real 2025 sales data from the world's leading marketplaces.</p>
+      <p class="about-p">Every watch we sell is authenticated by our certified horologists. Every transaction is secured. Every client treated as a connoisseur.</p>
+      <div class="about-grid">
+        <div class="about-stat"><span class="as-n">15+</span><span class="as-l">Years Experience</span></div>
+        <div class="about-stat"><span class="as-n">80+</span><span class="as-l">Top Models</span></div>
+        <div class="about-stat"><span class="as-n">100%</span><span class="as-l">Authenticated</span></div>
+        <div class="about-stat"><span class="as-n">24/7</span><span class="as-l">Support</span></div>
+      </div>
+    </div>
+    <div class="about-right">
+      <img src="images/about-watchmaker.jpg" alt="Watchmaker"
+        onerror="this.src='https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=600&q=80'"
+        class="about-img">
+    </div>
+  </div>
+  <div class="trust-row">
+    <div class="trust-item"><div class="trust-icon">🔒</div><div class="trust-title">Fully Secured</div><div class="trust-desc">256-bit SSL on all transactions</div></div>
+    <div class="trust-item"><div class="trust-icon">✓</div><div class="trust-title">Authenticated</div><div class="trust-desc">47-point expert inspection on every piece</div></div>
+    <div class="trust-item"><div class="trust-icon">📦</div><div class="trust-title">Insured Shipping</div><div class="trust-desc">Fully insured, GPS-tracked worldwide delivery</div></div>
+    <div class="trust-item"><div class="trust-icon">🔄</div><div class="trust-title">30-Day Guarantee</div><div class="trust-desc">Authenticity guaranteed or full refund</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="contact-wrap">
+    <div class="contact-left">
+      <p class="sec-sub">GET IN TOUCH</p>
+      <h2 class="sec-h2">We're Here For You</h2>
+      <p class="about-p">Questions about a timepiece? Need expert advice before buying? Reach us directly — we respond within hours.</p>
+      <div class="contact-info-cards">
+        <a href="mailto:Ottecortez70@gmail.com" class="contact-card">
+          <div class="cc-icon">✉</div>
+          <div class="cc-body"><div class="cc-label">Email Us</div><div class="cc-value">Ottecortez70@gmail.com</div></div>
+        </a>
+        <a href="tel:+13026359088" class="contact-card">
+          <div class="cc-icon">📞</div>
+          <div class="cc-body"><div class="cc-label">Call or WhatsApp</div><div class="cc-value">+1 (302) 635-9088</div></div>
+        </a>
+        <div class="contact-card no-link">
+          <div class="cc-icon">🕐</div>
+          <div class="cc-body"><div class="cc-label">Business Hours</div><div class="cc-value">Mon–Sat · 9AM–8PM EST</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right">
+      <div class="contact-form-box">
+        <h3 class="cfb-title">Send a Message</h3>
+        <div class="fg"><label>Your Name *</label><input type="text" id="cfName" placeholder="John Doe" class="finput"></div>
+        <div class="fg"><label>Email Address *</label><input type="email" id="cfEmail" placeholder="john@example.com" class="finput"></div>
+        <div class="fg"><label>Subject</label><input type="text" id="cfSubject" placeholder="Enquiry about Rolex GMT Batman..." class="finput"></div>
+        <div class="fg"><label>Message *</label><textarea id="cfMessage" placeholder="Tell us how we can help..." class="finput" rows="5"></textarea></div>
+        <button class="btn-gold full" onclick="sendContactForm()">Send Message</button>
+        <p class="contact-note">Or email us directly: <strong>Ottecortez70@gmail.com</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CART SIDEBAR -->
+<div class="overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="sidebar" id="cartSidebar">
+  <div class="sidebar-head">
+    <h3>Your Selection</h3>
+    <button onclick="toggleCart()" class="close-btn">✕</button>
+  </div>
+  <div class="sidebar-body" id="cartBody"><p class="empty-msg">Your cart is empty</p></div>
+  <div class="sidebar-foot" id="cartFoot" style="display:none">
+    <div class="cart-total-row"><span>Subtotal</span><span id="cartSubtotal">$0</span></div>
+    <div class="cart-total-row grand"><span>Total</span><span id="cartTotal">$0</span></div>
+    <button class="btn-gold full" onclick="openCheckout()">Secure Checkout →</button>
+    <div class="cart-methods">
+      <span class="cart-method-label">Accepted:</span>
+      <!-- Visa SVG -->
+      <svg height="18" viewBox="0 0 750 471" xmlns="http://www.w3.org/2000/svg"><rect width="750" height="471" rx="40" fill="#1a1f71"/><path d="M278 334l45-280h72l-45 280z" fill="#fff"/><path d="M524 61c-14-5-37-11-65-11-71 0-122 38-122 92-1 40 36 62 63 75 28 13 37 22 37 34 0 18-22 26-43 26-29 0-45-4-69-14l-9-5-10 62c17 8 49 15 82 15 76 0 125-38 126-96 0-32-19-56-62-76-26-12-42-21-42-33 0-11 13-23 42-23 24-1 41 5 55 11l7 3 10-60z" fill="#fff"/><path d="M630 54h-56c-17 0-30 5-37 23l-106 257h75l15-41h92l8 41h66L630 54zm-88 175l28-76 9-24 5 24 15 76h-57z" fill="#fff"/><path d="M210 54l-71 191-8-38c-13-44-53-92-98-116l65 243h76l113-280h-77z" fill="#fff"/><path d="M113 54H3l-1 6c85 22 141 74 164 137L143 77c-4-17-16-22-30-23z" fill="#f9a533"/></svg>
+      <!-- Mastercard SVG -->
+      <svg height="18" viewBox="0 0 750 471" xmlns="http://www.w3.org/2000/svg"><rect width="750" height="471" rx="40" fill="#252525"/><circle cx="280" cy="235" r="150" fill="#eb001b"/><circle cx="470" cy="235" r="150" fill="#f79e1b"/><path d="M375 130a150 150 0 010 210 150 150 0 010-210z" fill="#ff5f00"/></svg>
+      <!-- PayPal -->
+      <span class="cart-pp-badge"><span class="pp-pay">Pay</span><span class="pp-pal">Pal</span></span>
+      <!-- Apple Pay -->
+      <span class="cart-apple-badge">&#x1F34E; Pay</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- CHECKOUT MODAL — scrollable full page overlay                  -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="modal-bg" id="checkoutBg">
+  <button class="modal-x" onclick="closeCheckout()">✕</button>
+  <div id="checkoutModal">
+
+    <!-- LEFT: order summary + buyer info -->
+    <div class="modal-left">
+      <h2 class="modal-title">Secure Checkout</h2>
+      <div class="order-summary" id="orderSummary"></div>
+      <div class="buyer-fields">
+        <p class="field-section">Contact Information</p>
+        <div class="fg"><label>Full Name *</label><input type="text" id="buyerName" placeholder="John Doe" class="finput"></div>
+        <div class="fg"><label>Email Address *</label><input type="email" id="buyerEmail" placeholder="john@example.com" class="finput"></div>
+        <div class="fg"><label>Phone Number</label><input type="tel" id="buyerPhone" placeholder="+1 (555) 000-0000" class="finput"></div>
+        <div class="fg"><label>Shipping Address *</label><textarea id="buyerAddress" placeholder="123 Main St, New York, NY 10001" class="finput" rows="3"></textarea></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: payment method selection -->
+    <div class="modal-right">
+      <p class="field-section">Payment Method</p>
+      <div class="pay-opts" id="payOpts">
+
+        <!-- CREDIT/DEBIT CARD -->
+        <label class="popt">
+          <input type="radio" name="pm" value="card" checked>
+          <div class="pcard">
+            <div class="pcard-icons">
+              <!-- Visa -->
+              <svg width="36" height="22" viewBox="0 0 750 471" xmlns="http://www.w3.org/2000/svg" style="border-radius:3px"><rect width="750" height="471" fill="#1a1f71"/><path d="M278 334l45-280h72l-45 280z" fill="#fff"/><path d="M524 61c-14-5-37-11-65-11-71 0-122 38-122 92-1 40 36 62 63 75 28 13 37 22 37 34 0 18-22 26-43 26-29 0-45-4-69-14l-9-5-10 62c17 8 49 15 82 15 76 0 125-38 126-96 0-32-19-56-62-76-26-12-42-21-42-33 0-11 13-23 42-23 24-1 41 5 55 11l7 3 10-60z" fill="#fff"/><path d="M630 54h-56c-17 0-30 5-37 23l-106 257h75l15-41h92l8 41h66L630 54zm-88 175l28-76 9-24 5 24 15 76h-57z" fill="#fff"/><path d="M210 54l-71 191-8-38c-13-44-53-92-98-116l65 243h76l113-280h-77z" fill="#fff"/><path d="M113 54H3l-1 6c85 22 141 74 164 137L143 77c-4-17-16-22-30-23z" fill="#f9a533"/></svg>
+              <!-- MC -->
+              <svg width="32" height="22" viewBox="0 0 750 471" xmlns="http://www.w3.org/2000/svg" style="border-radius:3px"><rect width="750" height="471" fill="#1c1c1c"/><circle cx="280" cy="235" r="160" fill="#eb001b"/><circle cx="470" cy="235" r="160" fill="#f79e1b"/><path d="M375 118a160 160 0 010 234 160 160 0 010-234z" fill="#ff5f00"/></svg>
+            </div>
+            <span>Credit / Debit Card</span>
+          </div>
+        </label>
+
+        <!-- PAYPAL -->
+        <label class="popt">
+          <input type="radio" name="pm" value="paypal">
+          <div class="pcard">
+            <div class="pm-logo-paypal">
+              <span class="pp-pay">Pay</span><span class="pp-pal">Pal</span>
+            </div>
+            <span>PayPal</span>
+          </div>
+        </label>
+
+        <!-- CASH APP -->
+        <label class="popt">
+          <input type="radio" name="pm" value="cashapp">
+          <div class="pcard">
+            <div class="pm-icon-cashapp">$</div>
+            <span>Cash App Pay</span>
+          </div>
+        </label>
+
+        <!-- ZELLE -->
+        <label class="popt">
+          <input type="radio" name="pm" value="zelle">
+          <div class="pcard">
+            <div class="pm-icon-zelle">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 3h20v3.5L9 17h13v4H2v-3.5L15 7H2V3z" fill="white"/></svg>
+            </div>
+            <span>Zelle</span>
+          </div>
+        </label>
+
+        <!-- APPLE PAY -->
+        <label class="popt">
+          <input type="radio" name="pm" value="apple">
+          <div class="pcard">
+            <div class="pm-logo-apple">
+              <svg width="13" height="16" viewBox="0 0 13 16" xmlns="http://www.w3.org/2000/svg" fill="white">
+                <path d="M10.44 8.52c-.02-1.7.92-2.97 2.56-3.73-.99-1.42-2.5-2.2-4.49-2.34C6.76 2.32 5.5 3.2 4.85 3.2c-.68 0-1.78-.85-3.08-.83C-.06 2.4-2 4.08-2 7.32c0 1.91.73 3.93 1.62 5.25.87 1.28 1.87 2.7 3.2 2.65 1.28-.05 1.77-.83 3.32-.83 1.54 0 1.98.83 3.32.8 1.39-.02 2.26-1.3 3.1-2.59.62-.93 1.13-2.04 1.44-3.08-1.92-.82-2.54-3.0-2.56-3z M8.88 1.6C9.6.75 10.1-.33 9.97-1.4c-.95.08-2.1.64-2.78 1.46C6.5.83 6.03 1.94 6.18 2.98c1.05.08 2.1-.46 2.7-1.38z"/>
+              </svg>
+              <span>Pay</span>
+            </div>
+            <span>Apple Pay</span>
+          </div>
+        </label>
+
+        <!-- BANK WIRE -->
+        <label class="popt">
+          <input type="radio" name="pm" value="wire">
+          <div class="pcard">
+            <div class="pm-icon-wire">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            </div>
+            <span>Bank Wire</span>
+          </div>
+        </label>
+
+        <!-- CRYPTO -->
+        <label class="popt">
+          <input type="radio" name="pm" value="crypto">
+          <div class="pcard">
+            <div class="pm-icon-crypto">₿</div>
+            <span>Crypto BTC/ETH</span>
+          </div>
+        </label>
+
+      </div><!-- /pay-opts -->
+
+      <!-- CARD FORM (default visible) -->
+      <div id="cardFormWrap">
+        <div class="fg"><label>Cardholder Name</label><input type="text" placeholder="As on card" class="finput" id="ccName"></div>
+        <div class="fg"><label>Card Number</label><input type="text" placeholder="4242 4242 4242 4242" class="finput" id="ccNum" maxlength="19" oninput="fmtCard(this)"></div>
+        <div class="fg two-col">
+          <div><label>Expiry</label><input type="text" placeholder="MM/YY" class="finput" maxlength="5" oninput="fmtExp(this)"></div>
+          <div><label>CVV</label><input type="text" placeholder="•••" class="finput" maxlength="4"></div>
+        </div>
+      </div>
+
+      <!-- PAYPAL INFO -->
+      <div id="paypalFormWrap" style="display:none" class="alt-pay-info">
+        <svg width="120" height="36" viewBox="0 0 120 36" xmlns="http://www.w3.org/2000/svg" style="margin:0 auto 12px;display:block">
+          <rect width="120" height="36" rx="6" fill="#003087"/>
+          <text x="16" y="25" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="bold" fill="#009cde">Pay</text>
+          <text x="58" y="25" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="bold" fill="#ffffff">Pal</text>
+        </svg>
+        <p>You'll be redirected to PayPal to complete payment securely.</p>
+        <p class="alt-note">PayPal account or guest credit card checkout accepted.</p>
+      </div>
+
+      <!-- CASH APP INFO -->
+      <div id="cashappFormWrap" style="display:none" class="alt-pay-info">
+        <div style="width:48px;height:48px;background:#00d54b;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:1.8rem;font-weight:900;color:white;font-family:var(--sans)">$</div>
+        <p>Send payment to <strong>$HorlogerieNoir</strong></p>
+        <p class="alt-note">Include your email in the memo. Confirmed within 5 minutes.</p>
+      </div>
+
+      <!-- ZELLE INFO -->
+      <div id="zelleFormWrap" style="display:none" class="alt-pay-info">
+        <div style="width:48px;height:48px;background:#6d1ed4;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M2 3h20v3.5L9 17h13v4H2v-3.5L15 7H2V3z" fill="white"/></svg></div>
+        <p>Send to <strong>Ottecortez70@gmail.com</strong></p>
+        <p class="alt-note">Use your bank's Zelle feature. Include your order email in the note.</p>
+      </div>
+
+      <!-- APPLE PAY INFO -->
+      <div id="appleFormWrap" style="display:none" class="alt-pay-info">
+        <div class="pm-logo-apple-lg">
+          <svg width="18" height="22" viewBox="0 0 13 16" xmlns="http://www.w3.org/2000/svg" fill="white" style="margin-right:6px">
+            <path d="M10.44 8.52c-.02-1.7.92-2.97 2.56-3.73-.99-1.42-2.5-2.2-4.49-2.34C6.76 2.32 5.5 3.2 4.85 3.2c-.68 0-1.78-.85-3.08-.83C-.06 2.4-2 4.08-2 7.32c0 1.91.73 3.93 1.62 5.25.87 1.28 1.87 2.7 3.2 2.65 1.28-.05 1.77-.83 3.32-.83 1.54 0 1.98.83 3.32.8 1.39-.02 2.26-1.3 3.1-2.59.62-.93 1.13-2.04 1.44-3.08-1.92-.82-2.54-3.0-2.56-3zM8.88 1.6C9.6.75 10.1-.33 9.97-1.4c-.95.08-2.1.64-2.78 1.46C6.5.83 6.03 1.94 6.18 2.98c1.05.08 2.1-.46 2.7-1.38z"/>
+          </svg>
+          <span>Pay</span>
+        </div>
+        <p>Complete with <strong>Apple Pay</strong> on your device.</p>
+        <p class="alt-note">Touch ID / Face ID required. Available on Safari on iPhone/Mac.</p>
+      </div>
+
+      <!-- WIRE TRANSFER INFO -->
+      <div id="wireFormWrap" style="display:none" class="alt-pay-info">
+        <div style="font-size:2rem;margin-bottom:10px">🏦</div>
+        <p><strong>Bank Wire Transfer</strong></p>
+        <p class="alt-note" style="margin:8px 0">Contact us at <strong>Ottecortez70@gmail.com</strong> or <strong>+1 (302) 635-9088</strong> and we will send you the full wire transfer details for your order.</p>
+        <p class="alt-note">Wire transfers confirmed within 1–2 business days.</p>
+      </div>
+
+      <!-- CRYPTO INFO -->
+      <div id="cryptoFormWrap" style="display:none" class="alt-pay-info">
+        <div style="font-size:2rem;margin-bottom:10px">₿</div>
+        <p><strong>Cryptocurrency Payment</strong></p>
+        <p class="alt-note" style="margin:8px 0">We accept <strong>BTC, ETH, and USDT (TRC-20)</strong>. Contact us at <strong>Ottecortez70@gmail.com</strong> or <strong>+1 (302) 635-9088</strong> to receive your wallet address and confirm the transaction.</p>
+      </div>
+
+      <div class="secure-row">
+        <span>🔒 256-bit SSL</span>
+        <span>✓ PCI DSS</span>
+        <span>🛡️ Buyer Protected</span>
+      </div>
+      <button class="btn-gold full" id="payBtn" onclick="processPayment()" style="margin-top:16px">
+        Complete Purchase · <span id="payBtnTotal">$0</span>
+      </button>
+    </div><!-- /modal-right -->
+
+  </div><!-- /checkoutModal -->
+</div><!-- /checkoutBg -->
+
+<!-- RECEIPT MODAL -->
+<div class="modal-bg" id="receiptBg">
+  <div class="modal receipt-modal">
+    <div class="receipt-head">
+      <div class="receipt-logo">HORLOGERIE NOIR</div>
+      <div class="receipt-tagline">Official Purchase Receipt</div>
+    </div>
+    <div class="receipt-scroll-area">
+      <div class="receipt-check">✓</div>
+      <h3 id="receiptTitle">Order Received!</h3>
+      <div id="receiptBody" class="receipt-body"></div>
+      <div class="receipt-footer">
+        <p>We will contact you within 24 hours to confirm and arrange delivery.</p>
+        <p>Questions? <strong>Ottecortez70@gmail.com</strong> · <strong>+1 (302) 635-9088</strong></p>
+      </div>
+    </div>
+    <div class="receipt-actions">
+      <button class="btn-gold" onclick="downloadReceipt()">⬇ Download Receipt</button>
+      <button class="btn-ghost" onclick="closeReceipt()">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN (hidden — access via #admin-panel) -->
+<div class="modal-bg" id="adminLoginBg">
+  <div class="modal admin-login-modal">
+    <button class="modal-x" onclick="closeAdminLogin()">✕</button>
+    <div style="text-align:center;margin-bottom:24px">
+      <div style="font-size:2rem">⚙</div>
+      <h2 class="modal-title">Admin Access</h2>
+      <p style="color:var(--muted);font-size:12px">Restricted to authorized personnel only</p>
+    </div>
+    <div class="fg"><label>Username</label><input type="text" id="adminUser" placeholder="admin" class="finput"></div>
+    <div class="fg"><label>Password</label><input type="password" id="adminPass" placeholder="••••••••" class="finput" onkeypress="if(event.key==='Enter')adminLogin()"></div>
+    <div id="adminErr" style="color:#e74c3c;font-size:11px;margin:8px 0;display:none">Invalid credentials. Please try again.</div>
+    <button class="btn-gold full" onclick="adminLogin()" style="margin-top:8px">Access Dashboard</button>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="modal-bg" id="adminBg">
+  <div class="admin-modal-wrap">
+    <div class="modal admin-modal">
+      <div class="admin-head">
+        <div>
+          <h2 class="modal-title" style="margin:0">📊 Admin Dashboard</h2>
+          <p style="color:var(--muted);font-size:11px;margin:4px 0 0">Real-time Sales &amp; Transaction Records</p>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <button class="btn-ghost small" onclick="exportCSV()">⬇ Export CSV</button>
+          <button class="btn-ghost small" onclick="closeAdmin()">✕ Close</button>
+        </div>
+      </div>
+      <div class="admin-stats" id="adminStats"></div>
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="adminTable">
+          <thead>
+            <tr>
+              <th>Order ID</th><th>Date &amp; Time</th><th>Buyer</th><th>Email</th>
+              <th>Watch(es)</th><th>Brand(s)</th><th>Amount</th>
+              <th>Payment</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="adminBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="watches.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
